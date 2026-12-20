@@ -1,0 +1,8 @@
+Oct  9 10:22:12 kali systemd[1]: Started session c1 of user student.
+Oct  9 10:23:03 kali systemd[1]: Detected suspicious process: /tmp/.update.sh (PID 1102)
+Oct  9 10:23:04 kali kernel: [  134.712345] new connection from 203.0.113.45:42132 -> 192.168.56.101:22
+Oct  9 10:23:06 kali audit[1102]: EXECVE /tmp/.update.sh by user student
+Oct  9 10:23:09 kali systemd[1]: Removed session c1.
+Oct  9 10:24:05 kali rsyslogd: imuxsock lost 0 messages from pid 1 due to rate-limiting
+Oct  9 10:24:45 kali kernel: [  157.123456] network packet dropped from 198.51.100.25:51432
+Oct  9 10:26:07 kali sshd[1210]: Failed password for root from 203.0.113.99 port 44321 ssh2

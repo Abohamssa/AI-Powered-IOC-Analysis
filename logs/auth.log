@@ -1,0 +1,10 @@
+Oct  9 10:21:43 kali sshd[1023]: Failed password for invalid user admin from 203.0.113.45 port 42105 ssh2
+Oct  9 10:21:48 kali sshd[1023]: Failed password for invalid user admin from 203.0.113.45 port 42105 ssh2
+Oct  9 10:21:53 kali sshd[1023]: Failed password for invalid user admin from 203.0.113.45 port 42105 ssh2
+Oct  9 10:22:05 kali sshd[1044]: Accepted password for student from 203.0.113.45 port 42132 ssh2
+Oct  9 10:22:10 kali sudo:  student : TTY=pts/0 ; PWD=/home/student ; USER=root ; COMMAND=/bin/bash
+Oct  9 10:23:01 kali CRON[1102]: (root) CMD (/tmp/.update.sh)
+Oct  9 10:23:07 kali sshd[1044]: Received disconnect from 203.0.113.45 port 42132:11: disconnected by user
+Oct  9 10:25:14 kali sshd[1203]: Failed password for invalid user guest from 198.51.100.25 port 51213 ssh2
+Oct  9 10:26:02 kali sshd[1203]: Failed password for invalid user guest from 198.51.100.25 port 51213 ssh2
+Oct  9 10:27:10 kali sshd[1203]: Connection closed by 198.51.100.25 port 51213 [preauth]

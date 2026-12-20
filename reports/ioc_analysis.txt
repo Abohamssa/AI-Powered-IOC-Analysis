@@ -1,0 +1,193 @@
+AI-POWERED IOC ANALYSIS
+=======================
+
+EXERCISE 3: IOC EXTRACTION
+
+1. NETWORK INDICATORS
+
+IP: 203.0.113.45
+Type: Source IP
+Evidence: 3 failed SSH attempts followed by
+a successful login for student.
+Assessment: Suspicious authentication activity.
+
+IP: 198.51.100.25
+Type: Source IP
+Evidence: 2 failed SSH attempts for guest.
+Assessment: Authentication activity requiring review.
+
+IP: 203.0.113.99
+Type: Source IP
+Evidence: 1 failed SSH attempt for root.
+Assessment: Authentication activity requiring review.
+
+
+2. ACCOUNT INDICATORS
+
+Username: student
+Evidence:
+- Successful SSH login at 10:22:05
+- Sudo invocation at 10:22:10
+
+Assessment:
+Potentially suspicious account activity.
+Compromise is not confirmed.
+
+
+3. FILE INDICATORS
+
+File path: /tmp/.update.sh
+
+Evidence:
+- auth.log line 6
+- syslog line 2
+- syslog line 4
+
+Assessment:
+Suspicious scheduled script activity.
+Malicious behavior is not confirmed.
+
+
+4. VALIDATION STATUS
+
+All listed indicators appear in the
+provided simulated log evidence.
+
+The IP addresses are documentation examples.
+
+No confirmed attacker identity,
+account compromise, or malware
+infection has been established.
+
+5. MITRE ATT&CK MAPPING
+=======================
+
+T1110 - BRUTE FORCE
+Evidence:
+3 failed SSH attempts from 203.0.113.45.
+
+Assessment:
+Possible password guessing.
+Malicious activity not confirmed.
+
+
+T1078 - VALID ACCOUNTS
+Evidence:
+Successful SSH login for student
+from 203.0.113.45 at 10:22:05.
+
+Assessment:
+Possible unauthorized credential use.
+Account compromise not confirmed.
+
+
+T1059 - COMMAND AND SCRIPTING INTERPRETER
+Evidence:
+student invoked sudo to execute /bin/bash.
+Logs also reference /tmp/.update.sh.
+
+Assessment:
+Command and script execution observed.
+Malicious use not confirmed.
+
+
+T1053.003 - CRON
+Evidence:
+Cron invoked /tmp/.update.sh
+at 10:23:01.
+
+Assessment:
+Scheduled execution observed.
+Malicious persistence not confirmed.
+
+
+T1068 - EXPLOITATION FOR PRIVILEGE ESCALATION
+Evidence:
+No vulnerability exploitation demonstrated.
+
+Assessment:
+Not supported by the available evidence.
+Do not report as confirmed.
+
+
+FINAL ASSESSMENT
+================
+
+ATT&CK mappings identify potentially
+relevant adversary techniques.
+
+The simulated logs do not establish
+confirmed malicious activity.
+
+All findings must be validated
+against original log evidence.
+
+6. FINAL IOC VALIDATION
+=======================
+
+VALIDATION 1: SOURCE IP
+Indicator: 203.0.113.45
+Source: auth.log
+
+Results:
+3 failed SSH authentication attempts.
+1 successful SSH authentication.
+1 SSH disconnect event.
+
+Status: VERIFIED IN RAW LOGS
+
+
+VALIDATION 2: SUSPICIOUS SCRIPT
+Indicator: /tmp/.update.sh
+Source: syslog
+
+Results:
+1 suspicious-process alert.
+1 script execution record.
+
+Additional evidence:
+1 cron execution entry in auth.log.
+
+Status: VERIFIED IN RAW LOGS
+
+
+VALIDATION 3: PRIVILEGED ACTIVITY
+Account: student
+Source: auth.log
+
+Results:
+Sudo invocation targeting root.
+Command: /bin/bash
+Timestamp: 10:22:10
+
+Status: VERIFIED IN RAW LOGS
+
+
+AI OUTPUT VALIDATION
+====================
+
+Hypothetical AI claim:
+18 failed SSH attempts.
+
+Verified evidence:
+6 failed SSH authentication records
+across auth.log and syslog.
+
+Decision:
+Reject the unsupported AI claim.
+
+
+FINAL INVESTIGATION CONCLUSION
+==============================
+
+The simulated logs contain suspicious
+authentication and privileged activity.
+
+A scheduled script execution was recorded.
+
+The evidence supports further investigation
+but does not establish confirmed compromise,
+malware infection, or malicious persistence.
+
+All reported indicators were checked
+against the supplied sample logs.

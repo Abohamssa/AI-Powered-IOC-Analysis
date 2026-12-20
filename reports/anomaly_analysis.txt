@@ -1,0 +1,64 @@
+AI-POWERED IOC ANALYSIS LAB
+===========================
+
+EXERCISE 2: ANOMALY ANALYSIS
+
+1. FAILED SSH AUTHENTICATION
+   Total failed authentication records: 6
+
+   203.0.113.45: 3 failed attempts for admin
+   198.51.100.25: 2 failed attempts for guest
+   203.0.113.99: 1 failed attempt for root
+
+2. SUCCESSFUL SSH AUTHENTICATION
+   Timestamp: Oct 9 10:22:05
+   Username: student
+   Source IP: 203.0.113.45
+
+   Assessment:
+   Suspicious because the same IP previously
+   generated failed authentication attempts.
+
+3. PRIVILEGED COMMAND EXECUTION
+   Timestamp: Oct 9 10:22:10
+   Username: student
+   Target user: root
+   Command: /bin/bash
+
+   Assessment:
+   Privileged command invocation recorded.
+   Unauthorized activity is not confirmed.
+
+4. SUSPICIOUS SCRIPT ACTIVITY
+   Script: /tmp/.update.sh
+
+   auth.log line 6:
+   Cron command associated with root.
+
+   syslog line 2:
+   Suspicious-process alert.
+
+   syslog line 4:
+   Execution record associated with student.
+
+   Assessment:
+   Requires further investigation.
+
+5. AI VALIDATION
+   Hypothetical AI claim: 18 failed SSH attempts
+   Verified evidence: 6 failed SSH records
+
+   Result: AI claim rejected.
+
+6. INVESTIGATION LIMITATIONS
+   Account compromise is not confirmed.
+   Malicious script behavior is not confirmed.
+   Persistence is not confirmed.
+   The script execution accounts require clarification.
+
+CONCLUSION
+----------
+The simulated logs contain suspicious authentication,
+privileged command, and scheduled execution activity.
+
+All findings require evidence-based interpretation.
